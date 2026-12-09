@@ -14,6 +14,7 @@ def shortest_path(cells, start, end, stride):
     cells[start] = side
     cells[end] = other_side
     distance = 0
+    offsets = (-1, 1, -stride, stride)
 
     while frontier:
         # Before this layer the two visited regions are disjoint. A meeting
@@ -21,7 +22,8 @@ def shortest_path(cells, start, end, stride):
         distance += 1
         next_frontier = []
         for cell in frontier:
-            for neighbor in (cell - 1, cell + 1, cell - stride, cell + stride):
+            for offset in offsets:
+                neighbor = cell + offset
                 state = cells[neighbor]
                 if state == 1:
                     cells[neighbor] = side
